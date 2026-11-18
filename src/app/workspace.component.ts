@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MsalService } from '@azure/msal-angular';
 import { ApiService, AuditEvent, Order, Product, RabbitAuditEvent, ReportSummary, Topic } from './api.service';
@@ -33,7 +33,11 @@ export class WorkspaceComponent implements OnInit {
   commune = '';
   branchId = 'SUC-01';
 
-  constructor(private readonly api: ApiService, private readonly msal: MsalService) {}
+  constructor(
+    private readonly api: ApiService,
+    private readonly msal: MsalService,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.loadProducts();
@@ -51,24 +55,45 @@ export class WorkspaceComponent implements OnInit {
     if (tab === 'catalogo') this.loadProducts();
     if (tab === 'pedidos') this.loadOrders();
     if (tab === 'auditoria') {
-      this.api.audit().subscribe({ next: rows => this.auditEvents = rows, error: e => this.showError(e) });
-      this.api.rabbitAudit().subscribe({ next: rows => this.rabbitEvents = rows, error: e => this.showError(e) });
-      this.api.auditTimeline().subscribe({ next: rows => this.timelineEvents = rows, error: e => this.showError(e) });
+      this.api.audit().subscribe({
+        next: rows => { this.auditEvents = rows; this.changeDetector.markForCheck(); },
+        error: e => this.showError(e)
+      });
+      this.api.rabbitAudit().subscribe({
+        next: rows => { this.rabbitEvents = rows; this.changeDetector.markForCheck(); },
+        error: e => this.showError(e)
+      });
+      this.api.auditTimeline().subscribe({
+        next: rows => { this.timelineEvents = rows; this.changeDetector.markForCheck(); },
+        error: e => this.showError(e)
+      });
     }
     if (tab === 'reportes') {
-      this.api.reports().subscribe({ next: value => this.summary = value, error: e => this.showError(e) });
+      this.api.reports().subscribe({
+        next: value => { this.summary = value; this.changeDetector.markForCheck(); },
+        error: e => this.showError(e)
+      });
     }
     if (tab === 'administracion') {
-      this.api.topics().subscribe({ next: rows => this.topics = rows, error: e => this.showError(e) });
+      this.api.topics().subscribe({
+        next: rows => { this.topics = rows; this.changeDetector.markForCheck(); },
+        error: e => this.showError(e)
+      });
     }
   }
 
   loadProducts(): void {
-    this.api.products().subscribe({ next: rows => this.products = rows, error: e => this.showError(e) });
+    this.api.products().subscribe({
+      next: rows => { this.products = rows; this.changeDetector.markForCheck(); },
+      error: e => this.showError(e)
+    });
   }
 
   loadOrders(): void {
-    this.api.orders().subscribe({ next: rows => this.orders = rows, error: e => this.showError(e) });
+    this.api.orders().subscribe({
+      next: rows => { this.orders = rows; this.changeDetector.markForCheck(); },
+      error: e => this.showError(e)
+    });
   }
 
   createProduct(): void {
@@ -79,8 +104,9 @@ export class WorkspaceComponent implements OnInit {
         this.productForm = { name: '', category: '', description: '', price: 0 };
         this.busy = false;
         this.loadProducts();
+        this.changeDetector.markForCheck();
       },
-      error: e => { this.showError(e); this.busy = false; }
+      error: e => { this.showError(e); this.busy = false; this.changeDetector.markForCheck(); }
     });
   }
 
@@ -102,8 +128,9 @@ export class WorkspaceComponent implements OnInit {
         this.message = 'Pedido creado. Su evento quedó en cola para Kafka y RabbitMQ.';
         this.busy = false;
         this.loadOrders();
+        this.changeDetector.markForCheck();
       },
-      error: e => { this.showError(e); this.busy = false; }
+      error: e => { this.showError(e); this.busy = false; this.changeDetector.markForCheck(); }
     });
   }
 
@@ -118,10 +145,12 @@ export class WorkspaceComponent implements OnInit {
         this.updatingOrders.delete(order.id);
         this.orders = this.orders.map(row => row.id === updated.id ? updated : row);
         this.message = 'Estado actualizado. El evento quedó en cola para Kafka y RabbitMQ.';
+        this.changeDetector.markForCheck();
       },
       error: error => {
         this.updatingOrders.delete(order.id);
         this.showError(error);
+        this.changeDetector.markForCheck();
       }
     });
   }
@@ -134,17 +163,21 @@ export class WorkspaceComponent implements OnInit {
     if (error instanceof HttpErrorResponse) {
       if (error.status === 401) {
         this.message = 'El API rechazó la sesión. Vuelve a ingresar con Microsoft.';
+        this.changeDetector.markForCheck();
         return;
       }
       if (error.status === 403) {
         this.message = 'Tu cuenta no tiene permisos para esta operación.';
+        this.changeDetector.markForCheck();
         return;
       }
       if (error.status >= 400 && error.status < 500 && typeof error.error?.detail === 'string') {
         this.message = error.error.detail;
+        this.changeDetector.markForCheck();
         return;
       }
     }
     this.message = 'No se pudo completar la solicitud. Revisa la conexión con el API e inténtalo de nuevo.';
+    this.changeDetector.markForCheck();
   }
 }
