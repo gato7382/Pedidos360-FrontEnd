@@ -1,0 +1,15 @@
+# DOMINIO viene del .env (ej. pedidos360-app.duckdns.org).
+# Con un dominio, Caddy pide y renueva el certificado HTTPS automáticamente y redirige HTTP -> HTTPS.
+# Sin DOMINIO usa :80 (solo HTTP), útil para probar en local.
+{$DOMINIO::80} {
+	root * /srv
+	encode zstd gzip
+
+	# config.js sin caché, para que un cambio de configuración se vea al tiro
+	header /assets/config.js Cache-Control "no-cache"
+
+	# Angular es una SPA: /workspace, /redirect, etc. no existen como archivos,
+	# así que se devuelve index.html y Angular resuelve la ruta.
+	try_files {path} /index.html
+	file_server
+}

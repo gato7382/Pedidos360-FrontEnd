@@ -1,0 +1,19 @@
+name: pedidos360-frontend
+
+services:
+  frontend:
+    build: .
+    image: pedidos360-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"     # HTTP: validación de Let's Encrypt y redirección a HTTPS
+      - "443:443"   # HTTPS
+    environment:
+      DOMINIO: ${DOMINIO:-:80}
+    volumes:
+      - caddy_data:/data       # certificados: se conservan aunque se recree el contenedor
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
