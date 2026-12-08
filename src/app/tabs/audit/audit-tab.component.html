@@ -1,27 +1,30 @@
 <section class="panel">
   <div class="section-title"><div><div class="eyebrow">TRAZABILIDAD</div><h2>Eventos procesados</h2></div><button class="quiet" (click)="load()">Actualizar</button></div>
 
-  <h3>Kafka · audit-group</h3>
-  <div class="event-list">
-    <div class="event" *ngFor="let row of auditEvents"><span class="event-dot"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }} · {{ row.estadoNuevo }}</p></div><time>{{ row.fecha | date:'short' }}</time></div>
-    <p *ngIf="auditEvents.length === 0" class="empty">Aún no llegan eventos de Kafka.</p>
+  <div class="subtabs" role="tablist" aria-label="Fuente de eventos">
+    <button *ngFor="let s of sources" type="button" role="tab"
+            [class.selected]="source === s.id" [attr.aria-selected]="source === s.id" (click)="select(s.id)">
+      <span class="broker" [class.amber]="s.broker === 'RabbitMQ'">{{ s.broker }}</span>
+      {{ s.label }} <span class="count">{{ count(s.id) }}</span>
+    </button>
   </div>
 
-  <h3>RabbitMQ · consumidor de auditoría</h3>
+  <p class="flow">{{ current.description }}</p>
+
+  <input class="audit-search" type="search" [(ngModel)]="search" (ngModelChange)="resetLimit()"
+         placeholder="Buscar por tipo, pedido, producto o estado…" aria-label="Buscar eventos">
+
   <div class="event-list">
-    <div class="event" *ngFor="let row of rabbitEvents"><span class="event-dot amber"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }}</p></div><time>{{ row.recibidaEn | date:'short' }}</time></div>
-    <p *ngIf="rabbitEvents.length === 0" class="empty">Aún no llegan eventos de RabbitMQ.</p>
+    <div class="event" *ngFor="let row of visible">
+      <span class="event-dot" [class.amber]="row.rabbit"></span>
+      <div><strong>{{ row.tipo }}</strong><p>{{ row.detail }}<ng-container *ngIf="row.price !== undefined"> · {{ row.price | currency:'CLP':'symbol-narrow':'1.0-0' }}</ng-container></p></div>
+      <time>{{ row.date | date:'dd-MM-yyyy HH:mm' }}</time>
+    </div>
+    <p *ngIf="filtered.length === 0" class="empty">{{ search ? 'Ningún evento coincide con la búsqueda.' : 'Aún no llegan eventos de esta fuente.' }}</p>
   </div>
 
-  <h3>RabbitMQ · cambios de catálogo</h3>
-  <div class="event-list">
-    <div class="event" *ngFor="let row of catalogEvents"><span class="event-dot amber"></span><div><strong>{{ row.tipo }}</strong><p>{{ row.nombre }} · {{ row.precio | currency:'CLP':'symbol-narrow':'1.0-0' }}</p></div><time>{{ row.recibidaEn | date:'short' }}</time></div>
-    <p *ngIf="catalogEvents.length === 0" class="empty">Aún no llegan eventos del catálogo.</p>
-  </div>
-
-  <h3>Kafka · audit.timeline</h3>
-  <div class="event-list">
-    <div class="event" *ngFor="let row of timelineEvents"><span class="event-dot"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }} · {{ row.estadoNuevo }}</p></div><time>{{ row.fecha | date:'short' }}</time></div>
-    <p *ngIf="timelineEvents.length === 0" class="empty">El consumidor del tópico de auditoría aún no procesa eventos.</p>
+  <div class="more" *ngIf="filtered.length > visible.length">
+    <span>Mostrando {{ visible.length }} de {{ filtered.length }}</span>
+    <button class="quiet" type="button" (click)="showMore()">Ver más</button>
   </div>
 </section>
