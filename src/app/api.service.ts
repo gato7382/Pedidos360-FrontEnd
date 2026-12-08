@@ -46,6 +46,10 @@ export class ApiService {
     return this.http.get<RabbitAuditEvent[]>(`${this.baseUrl}/api/audit/rabbit-events`);
   }
 
+  catalogAudit(): Observable<CatalogAuditEvent[]> {
+    return this.http.get<CatalogAuditEvent[]>(`${this.baseUrl}/api/audit/catalog-events`);
+  }
+
   auditTimeline(): Observable<AuditEvent[]> {
     return this.http.get<AuditEvent[]>(`${this.baseUrl}/api/reports/audit-timeline`);
   }
@@ -94,6 +98,16 @@ export interface RabbitAuditEvent {
   eventId: string;
   pedidoId: string;
   tipo: string;
+  recibidaEn: string;
+}
+export interface CatalogAuditEvent {
+  eventId: string;
+  productoId: string;
+  tipo: string;
+  nombre: string;
+  precio: number;
+  usuarioId: string;
+  fecha: string;
   recibidaEn: string;
 }
 export interface ReportSummary {
