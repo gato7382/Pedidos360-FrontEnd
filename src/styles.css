@@ -87,3 +87,14 @@ tfoot .total { font-size: 18px; color: #9a6b1d; }
 .state-cancelado { background: #f8e8e4; color: #8a3324; }
 .state-entregado { background: #e9f4ec; color: #456d50; }
 @media (max-width: 800px) { .order-detail { grid-template-columns: 1fr; } }
+/* Auditoría: sub-pestañas por fuente */
+.subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.subtabs button { display: inline-flex; align-items: center; gap: 8px; background: white; color: #4f5b69; border: 1px solid #dfe2dc; border-radius: 99px; padding: 8px 14px; font-size: 12px; }
+.subtabs button.selected { background: #15253c; color: white; border-color: #15253c; }
+.subtabs .broker { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5e9a73; }
+.subtabs .broker.amber { color: #c8953d; }
+.subtabs .count { background: #eef0ee; color: #4f5b69; border-radius: 99px; padding: 2px 8px; font-size: 10px; }
+.subtabs button.selected .count { background: rgba(255,255,255,.18); color: white; }
+.flow { margin: 16px 0 12px; color: #7d8792; font-size: 12px; }
+.audit-search { width: 100%; box-sizing: border-box; }
+.more { display: flex; align-items: center; justify-content: space-between; color: #87919c; font-size: 12px; }
