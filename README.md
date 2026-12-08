@@ -54,6 +54,21 @@ La aplicación usa Client ID `d0b2e05c-58b9-4d02-aade-281d22bb3074`, Tenant ID `
 
 API Gateway debe permitir CORS desde `http://localhost:4200`, validar el JWT de Entra y enviar `ANY /api/{proxy+}` a la integración HTTP de EC2 por el puerto 80. La guía del repositorio backend explica la configuración completa.
 
+## Despliegue en EC2 con Docker Compose
+
+El frontend se publica en su propia EC2 con `docker compose`. El `Dockerfile` tiene dos etapas: Node 22 compila Angular y la imagen final es [Caddy](https://caddyserver.com), que sirve los archivos estáticos y obtiene y renueva solo el certificado HTTPS de Let's Encrypt (Entra ID exige `https://` en las Redirect URI que no son `localhost`).
+
+```bash
+cp .env.example .env          # DOMINIO=pedidos360-app.duckdns.org
+docker compose up -d --build  # compila, levanta Caddy y pide el certificado
+```
+
+- El Security Group debe abrir los puertos 80 (validación de Let's Encrypt y redirección) y 443.
+- Los certificados quedan en el volumen `caddy_data`, así que sobreviven a un `--build`.
+- Para actualizar: `git pull && docker compose up -d --build`.
+- Sin `DOMINIO` en `.env`, Caddy sirve por `http://localhost` (útil para probar la imagen en local).
+- La Redirect URI `https://<dominio>/redirect` debe estar registrada en Entra ID, y el origen `https://<dominio>` permitido en el CORS del API Gateway y en `FRONTEND_ORIGINS` del backend.
+
 ## Repositorio GitHub independiente
 
 Esta carpeta es el repositorio del frontend y se publica aparte del backend. Crea un repositorio GitHub vacío llamado `Pedidos360-Frontend` y luego:
