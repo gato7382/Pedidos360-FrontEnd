@@ -1,0 +1,24 @@
+<section class="panel">
+  <div class="section-title"><div><div class="eyebrow">PRODUCTOS</div><h2>Catálogo</h2></div></div>
+  <form *ngIf="user.isStaff" class="product-form" (ngSubmit)="save()">
+    <label>Nombre<input name="name" required [(ngModel)]="productForm.name"></label>
+    <label>Categoría<input name="category" required [(ngModel)]="productForm.category"></label>
+    <label>Precio CLP<input name="price" type="number" min="1" required [(ngModel)]="productForm.price"></label>
+    <label>Descripción<input name="description" [(ngModel)]="productForm.description"></label>
+    <button class="primary" [disabled]="busy">{{ editingId ? 'Guardar cambios' : 'Agregar producto' }}</button>
+    <button *ngIf="editingId" type="button" class="quiet" (click)="cancelEdit()">Cancelar</button>
+  </form>
+  <div class="product-grid">
+    <article *ngFor="let product of products" class="product" [class.editing]="product.id === editingId">
+      <span class="eyebrow">{{ product.category }}</span>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <strong>{{ product.price | currency:'CLP':'symbol-narrow':'1.0-0' }}</strong>
+      <div *ngIf="user.isStaff" class="product-actions">
+        <button type="button" class="link" [disabled]="busy" (click)="edit(product)">Editar</button>
+        <button type="button" class="link danger" [disabled]="busy" (click)="remove(product)">Eliminar</button>
+      </div>
+    </article>
+    <p *ngIf="products.length === 0" class="empty">Todavía no hay productos.</p>
+  </div>
+</section>

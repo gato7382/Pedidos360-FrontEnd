@@ -1,0 +1,21 @@
+<section class="panel">
+  <div class="section-title"><div><div class="eyebrow">TRAZABILIDAD</div><h2>Eventos procesados</h2></div><button class="quiet" (click)="load()">Actualizar</button></div>
+
+  <h3>Kafka · audit-group</h3>
+  <div class="event-list">
+    <div class="event" *ngFor="let row of auditEvents"><span class="event-dot"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }} · {{ row.estadoNuevo }}</p></div><time>{{ row.fecha | date:'short' }}</time></div>
+    <p *ngIf="auditEvents.length === 0" class="empty">Aún no llegan eventos de Kafka.</p>
+  </div>
+
+  <h3>RabbitMQ · consumidor de auditoría</h3>
+  <div class="event-list">
+    <div class="event" *ngFor="let row of rabbitEvents"><span class="event-dot amber"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }}</p></div><time>{{ row.recibidaEn | date:'short' }}</time></div>
+    <p *ngIf="rabbitEvents.length === 0" class="empty">Aún no llegan eventos de RabbitMQ.</p>
+  </div>
+
+  <h3>Kafka · audit.timeline</h3>
+  <div class="event-list">
+    <div class="event" *ngFor="let row of timelineEvents"><span class="event-dot"></span><div><strong>{{ row.tipo }}</strong><p>Pedido {{ row.pedidoId }} · {{ row.estadoNuevo }}</p></div><time>{{ row.fecha | date:'short' }}</time></div>
+    <p *ngIf="timelineEvents.length === 0" class="empty">El consumidor del tópico de auditoría aún no procesa eventos.</p>
+  </div>
+</section>

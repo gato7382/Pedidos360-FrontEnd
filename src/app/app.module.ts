@@ -20,9 +20,24 @@ import { HomeComponent } from './home.component';
 import { RedirectComponent } from './redirect.component';
 import { apiBaseUrl, redirectPath, runtimeConfig } from './runtime-config';
 import { WorkspaceComponent } from './workspace.component';
+import { AuditTabComponent } from './tabs/audit/audit-tab.component';
+import { CatalogTabComponent } from './tabs/catalog/catalog-tab.component';
+import { KafkaTabComponent } from './tabs/kafka/kafka-tab.component';
+import { OrdersTabComponent } from './tabs/orders/orders-tab.component';
+import { ReportsTabComponent } from './tabs/reports/reports-tab.component';
 
 @NgModule({
-  declarations: [AppComponent, HomeComponent, RedirectComponent, WorkspaceComponent],
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    RedirectComponent,
+    WorkspaceComponent,
+    OrdersTabComponent,
+    CatalogTabComponent,
+    AuditTabComponent,
+    ReportsTabComponent,
+    KafkaTabComponent
+  ],
   imports: [
     BrowserModule,
     FormsModule,
