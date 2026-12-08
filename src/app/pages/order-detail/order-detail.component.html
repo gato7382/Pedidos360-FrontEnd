@@ -1,0 +1,64 @@
+<main class="workspace">
+  <a class="back-link" routerLink="/workspace">← Volver a pedidos</a>
+
+  <p class="empty" *ngIf="loading" role="status">Cargando pedido…</p>
+  <p class="notice error" *ngIf="error" role="alert">{{ error }}</p>
+
+  <ng-container *ngIf="order">
+    <section class="workspace-heading">
+      <div>
+        <div class="eyebrow">DETALLE DEL PEDIDO</div>
+        <h1 class="order-title">#{{ order.id.slice(0, 8) | uppercase }}</h1>
+      </div>
+      <span class="state state-{{ order.state | lowercase }}">{{ stateLabel(order.state) }}</span>
+    </section>
+
+    <p class="notice" *ngIf="message" role="status">{{ message }}</p>
+
+    <div class="order-detail">
+      <section class="panel">
+        <div class="eyebrow">PRODUCTOS</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Cantidad</th><th class="num">Precio unitario</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let item of order.items">
+                <td><strong>{{ item.name }}</strong></td>
+                <td>{{ item.category }}</td>
+                <td class="num">{{ item.quantity }}</td>
+                <td class="num">{{ item.unitPrice | currency:'CLP':'symbol-narrow':'1.0-0' }}</td>
+                <td class="num">{{ item.unitPrice * item.quantity | currency:'CLP':'symbol-narrow':'1.0-0' }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="4">Total ({{ itemCount }} {{ itemCount === 1 ? 'unidad' : 'unidades' }})</td><td class="num total">{{ order.total | currency:'CLP':'symbol-narrow':'1.0-0' }}</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel order-side">
+        <div class="eyebrow">ENTREGA</div>
+        <dl class="details">
+          <dt>Comuna</dt><dd>{{ order.commune }}</dd>
+          <dt>Sucursal</dt><dd>{{ order.branchId }}</dd>
+          <dt>Canal</dt><dd>{{ order.channel }}</dd>
+          <dt>Cliente</dt><dd class="mono" [title]="order.customerId">{{ order.customerId.slice(0, 8) }}…</dd>
+          <dt>Creado</dt><dd>{{ order.createdAt | date:'dd-MM-yyyy HH:mm' }}</dd>
+          <dt>Última actualización</dt><dd>{{ order.updatedAt | date:'dd-MM-yyyy HH:mm' }}</dd>
+        </dl>
+
+        <div class="eyebrow">CAMBIAR ESTADO</div>
+        <div class="state-actions" *ngIf="nextStates.length; else estadoFinal">
+          <button *ngFor="let state of nextStates" type="button"
+                  [class.primary]="state !== 'CANCELADO'" [class.quiet]="state === 'CANCELADO'"
+                  [class.danger]="state === 'CANCELADO'"
+                  [disabled]="updating" (click)="changeState(state)">
+            {{ state === 'CANCELADO' ? 'Cancelar pedido' : 'Marcar como ' + stateLabel(state) }}
+          </button>
+        </div>
+        <ng-template #estadoFinal><p class="empty">El pedido está en un estado final ({{ stateLabel(order.state) }}).</p></ng-template>
+      </aside>
+    </div>
+  </ng-container>
+</main>

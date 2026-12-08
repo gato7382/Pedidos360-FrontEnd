@@ -34,6 +34,10 @@ export class ApiService {
     return this.http.post<Order>(`${this.baseUrl}/api/orders`, value);
   }
 
+  order(id: string): Observable<Order> {
+    return this.http.get<Order>(`${this.baseUrl}/api/orders/${id}`);
+  }
+
   setState(id: string, state: string, actorUserId: string): Observable<Order> {
     return this.http.patch<Order>(`${this.baseUrl}/api/orders/${id}/state`, { state, actorUserId });
   }
@@ -72,12 +76,24 @@ export interface Product {
   active: boolean;
 }
 export type ProductInput = Omit<Product, 'id' | 'active'>;
+export interface OrderItem {
+  productId: string;
+  name: string;
+  category: string;
+  quantity: number;
+  unitPrice: number;
+}
 export interface Order {
   id: string;
   customerId: string;
   state: string;
   total: number;
-  items: Array<{ productId: string; name: string; quantity: number }>;
+  channel: string;
+  commune: string;
+  branchId: string;
+  createdAt: string;
+  updatedAt: string;
+  items: OrderItem[];
 }
 export interface OrderInput {
   customerId: string;

@@ -68,3 +68,22 @@ h3 { margin-top: 28px; font-size: 13px; }
 .metrics strong { font: 400 26px 'DM Serif Display', serif; }
 .notice { padding: 12px 16px; border-radius: 8px; color: #456d50; background: #e9f4ec; font-size: 12px; }
 @media (max-width: 700px) { .hero { padding: 75px 8vw 35px; min-height: 590px; } .signals { gap: 18px; margin-top: 75px; flex-wrap: wrap; } .workspace { padding: 34px 4vw; } .tabs { overflow-x: auto; } .tabs button { padding: 12px 9px; white-space: nowrap; } .panel { padding: 18px; } .workspace-heading { align-items: start; } }
+/* Detalle de pedido */
+.back-link { display: inline-block; margin-bottom: 18px; color: #15253c; font-size: 13px; font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.order-title { font-size: clamp(36px, 5vw, 52px); margin: 10px 0 0; }
+.order-link { color: #15253c; font-weight: 600; }
+.order-detail { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
+.order-detail .panel { margin-top: 0; }
+.num { text-align: right; }
+tfoot td { padding-top: 14px; font-weight: 700; border-top: 2px solid #e1e3de; }
+tfoot .total { font-size: 18px; color: #9a6b1d; }
+.details { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 14px 0 26px; font-size: 13px; }
+.details dt { color: #78818c; }
+.details dd { margin: 0; font-weight: 600; text-align: right; }
+.state-actions { display: grid; gap: 10px; margin-top: 14px; }
+.state-actions .danger { color: #a2412f; border-color: #a2412f; }
+.notice.error { color: #8a3324; background: #f8e8e4; }
+.state-cancelado { background: #f8e8e4; color: #8a3324; }
+.state-entregado { background: #e9f4ec; color: #456d50; }
+@media (max-width: 800px) { .order-detail { grid-template-columns: 1fr; } }
