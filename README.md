@@ -7,6 +7,26 @@ Navegador → http://localhost:4200
 Angular → https://z6iwciihq8.execute-api.us-east-1.amazonaws.com/api/... → backend en EC2
 ```
 
+## Estructura
+
+```text
+src/app/
+├── app.module.ts            # MSAL (login, guard e interceptor) y declaración de componentes
+├── api.service.ts           # Llamadas HTTP al API Gateway (el interceptor agrega el Bearer)
+├── home.component.ts        # Inicio: botón "Ingresar con Microsoft" (loginRedirect)
+├── redirect.component.ts    # Recibe la respuesta de Entra ID en /redirect
+├── workspace.component.*    # Vista protegida por MsalGuard: pestañas y avisos
+├── shared/
+│   ├── notification.service.ts   # Mensajes y traducción de errores HTTP (401, 403, 4xx)
+│   └── current-user.service.ts   # Usuario de la sesión MSAL
+└── tabs/                    # Un componente por pestaña; cada uno carga sus datos
+    ├── orders/              # Crear pedidos y cambiar su estado
+    ├── catalog/             # Crear, editar y eliminar productos
+    ├── audit/               # Eventos consumidos desde Kafka y RabbitMQ
+    ├── reports/             # KPIs de report-service
+    └── kafka/               # Tópicos (requiere rol Admin)
+```
+
 ## Ejecutar localmente
 
 Necesitas Node.js y npm. Desde esta carpeta:

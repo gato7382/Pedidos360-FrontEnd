@@ -50,6 +50,10 @@ td select { padding: 7px; font-size: 11px; }
 .product h3 { margin: 10px 0 6px; }
 .product p { min-height: 36px; color: #78818c; font-size: 12px; }
 .product strong { color: #9a6b1d; }
+.product.editing { border-color: #c68f31; box-shadow: 0 0 0 1px #c68f31; }
+.product-actions { display: flex; gap: 14px; margin-top: 14px; }
+.link { background: transparent; color: #15253c; padding: 0; font-size: 12px; font-weight: 700; text-decoration: underline; }
+.link.danger { color: #a2412f; }
 .event-list { margin: 12px 0 26px; }
 .event { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eef0ee; }
 .event-dot { width: 9px; height: 9px; border-radius: 50%; background: #5e9a73; }

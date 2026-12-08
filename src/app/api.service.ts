@@ -17,6 +17,15 @@ export class ApiService {
     return this.http.post<Product>(`${this.baseUrl}/api/products`, value);
   }
 
+  updateProduct(id: string, value: ProductInput): Observable<Product> {
+    return this.http.put<Product>(`${this.baseUrl}/api/products/${id}`, value);
+  }
+
+  /** El backend no borra la fila: marca el producto como inactivo (borrado lógico). */
+  deleteProduct(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/api/products/${id}`);
+  }
+
   orders(): Observable<Order[]> {
     return this.http.get<Order[]>(`${this.baseUrl}/api/orders`);
   }
