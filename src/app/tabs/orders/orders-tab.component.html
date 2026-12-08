@@ -13,9 +13,9 @@
       <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Total</th><th>Actualizar estado</th></tr></thead>
       <tbody>
         <tr *ngFor="let order of orders">
-          <td class="mono" [title]="order.id">{{ order.id.slice(0, 8) }}</td>
+          <td class="mono" [title]="order.id"><a *ngIf="isStaff; else soloId" class="order-link" [routerLink]="['/workspace/pedidos', order.id]">{{ order.id.slice(0, 8) }} · Ver detalle</a><ng-template #soloId>{{ order.id.slice(0, 8) }}</ng-template></td>
           <td class="mono" [title]="order.customerId">{{ order.customerId === userId ? 'Mi cuenta' : order.customerId }}</td>
-          <td><span class="state">{{ order.state }}</span></td>
+          <td><span class="state">{{ stateLabel(order.state) }}</span></td>
           <td>{{ order.total | currency:'CLP':'symbol-narrow':'1.0-0' }}</td>
           <td>
             <select *ngIf="transitions(order).length; else estadoFinal" aria-label="Cambiar estado de pedido" [disabled]="updatingOrders.has(order.id)" (change)="changeState(order, $event)">

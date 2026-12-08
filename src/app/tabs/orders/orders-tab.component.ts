@@ -2,14 +2,8 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ApiService, Order, Product } from '../../api.service';
 import { CurrentUserService } from '../../shared/current-user.service';
 import { NotificationService } from '../../shared/notification.service';
+import { ORDER_TRANSITIONS, stateLabel } from '../../shared/order-states';
 
-/** Mismas transiciones que valida OrdersController en el backend. */
-const ORDER_TRANSITIONS: Record<string, readonly string[]> = {
-  CREADO: ['ACEPTADO', 'CANCELADO'],
-  ACEPTADO: ['EN_PREPARACION', 'CANCELADO'],
-  EN_PREPARACION: ['DESPACHADO', 'CANCELADO'],
-  DESPACHADO: ['ENTREGADO']
-};
 
 @Component({
   standalone: false,
@@ -25,6 +19,7 @@ export class OrdersTabComponent implements OnInit {
   quantity = 1;
   commune = '';
   branchId = 'SUC-01';
+  readonly stateLabel = stateLabel;
 
   constructor(
     private readonly api: ApiService,

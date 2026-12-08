@@ -1,10 +1,10 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ApiService, AuditEvent, RabbitAuditEvent } from '../../api.service';
+import { ApiService, AuditEvent, CatalogAuditEvent, RabbitAuditEvent } from '../../api.service';
 import { NotificationService } from '../../shared/notification.service';
 
 /**
  * Muestra lo que procesaron los consumidores:
- * audit-service desde Kafka y RabbitMQ, y report-service desde el tópico audit.timeline.
+ * audit-service desde Kafka y RabbitMQ (pedidos y catálogo), y report-service desde el tópico audit.timeline.
  */
 @Component({
   standalone: false,
@@ -14,6 +14,7 @@ import { NotificationService } from '../../shared/notification.service';
 export class AuditTabComponent implements OnInit {
   auditEvents: AuditEvent[] = [];
   rabbitEvents: RabbitAuditEvent[] = [];
+  catalogEvents: CatalogAuditEvent[] = [];
   timelineEvents: AuditEvent[] = [];
 
   constructor(
@@ -33,6 +34,10 @@ export class AuditTabComponent implements OnInit {
     });
     this.api.rabbitAudit().subscribe({
       next: rows => { this.rabbitEvents = rows; this.changeDetector.markForCheck(); },
+      error: e => this.notifications.error(e)
+    });
+    this.api.catalogAudit().subscribe({
+      next: rows => { this.catalogEvents = rows; this.changeDetector.markForCheck(); },
       error: e => this.notifications.error(e)
     });
     this.api.auditTimeline().subscribe({

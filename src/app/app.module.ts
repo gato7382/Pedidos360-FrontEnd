@@ -1,5 +1,7 @@
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localeEsCl from '@angular/common/locales/es-CL';
 import { BrowserModule } from '@angular/platform-browser';
 import {
   InteractionType,
@@ -25,6 +27,11 @@ import { CatalogTabComponent } from './tabs/catalog/catalog-tab.component';
 import { KafkaTabComponent } from './tabs/kafka/kafka-tab.component';
 import { OrdersTabComponent } from './tabs/orders/orders-tab.component';
 import { ReportsTabComponent } from './tabs/reports/reports-tab.component';
+import { OrderDetailComponent } from './pages/order-detail/order-detail.component';
+import { staffGuard } from './shared/staff.guard';
+
+// Formato chileno: $89.999 y fechas dd-MM-yyyy
+registerLocaleData(localeEsCl);
 
 @NgModule({
   declarations: [
@@ -36,7 +43,8 @@ import { ReportsTabComponent } from './tabs/reports/reports-tab.component';
     CatalogTabComponent,
     AuditTabComponent,
     ReportsTabComponent,
-    KafkaTabComponent
+    KafkaTabComponent,
+    OrderDetailComponent
   ],
   imports: [
     BrowserModule,
@@ -46,6 +54,7 @@ import { ReportsTabComponent } from './tabs/reports/reports-tab.component';
       { path: '', component: HomeComponent, pathMatch: 'full' },
       { path: redirectPath.slice(1), component: RedirectComponent },
       { path: 'workspace', component: WorkspaceComponent, canActivate: [MsalGuard] },
+      { path: 'workspace/pedidos/:id', component: OrderDetailComponent, canActivate: [MsalGuard, staffGuard] },
       { path: '**', redirectTo: '' }
     ]),
     MsalModule.forRoot(
@@ -73,6 +82,7 @@ import { ReportsTabComponent } from './tabs/reports/reports-tab.component';
     )
   ],
   providers: [
+    { provide: LOCALE_ID, useValue: 'es-CL' },
     MsalGuard,
     MsalService,
     MsalBroadcastService,

@@ -22,7 +22,7 @@ src/app/
 └── tabs/                    # Un componente por pestaña; cada uno carga sus datos
     ├── orders/              # Crear pedidos y cambiar su estado
     ├── catalog/             # Crear, editar y eliminar productos
-    ├── audit/               # Eventos consumidos desde Kafka y RabbitMQ
+    ├── audit/               # Eventos consumidos desde Kafka y RabbitMQ (pedidos y catálogo)
     ├── reports/             # KPIs de report-service
     └── kafka/               # Tópicos (requiere rol Admin)
 ```
