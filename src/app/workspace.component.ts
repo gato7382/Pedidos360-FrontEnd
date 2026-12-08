@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CurrentUserService } from './shared/current-user.service';
 import { NotificationService } from './shared/notification.service';
 
 export type WorkspaceTab = 'pedidos' | 'catalogo' | 'auditoria' | 'reportes' | 'administracion';
@@ -16,7 +17,7 @@ export type WorkspaceTab = 'pedidos' | 'catalogo' | 'auditoria' | 'reportes' | '
 export class WorkspaceComponent {
   activeTab: WorkspaceTab = 'pedidos';
 
-  constructor(readonly notifications: NotificationService) {}
+  constructor(readonly notifications: NotificationService, readonly user: CurrentUserService) {}
 
   setTab(tab: WorkspaceTab): void {
     this.activeTab = tab;

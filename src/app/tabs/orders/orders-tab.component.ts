@@ -97,7 +97,13 @@ export class OrdersTabComponent implements OnInit {
     });
   }
 
+  /** Estados a los que este usuario puede mover el pedido (el backend aplica la misma regla). */
   transitions(order: Order): readonly string[] {
-    return ORDER_TRANSITIONS[order.state] ?? [];
+    if (this.user.isStaff) return ORDER_TRANSITIONS[order.state] ?? [];
+    return order.state === 'CREADO' && order.customerId === this.userId ? ['CANCELADO'] : [];
+  }
+
+  get isStaff(): boolean {
+    return this.user.isStaff;
   }
 }

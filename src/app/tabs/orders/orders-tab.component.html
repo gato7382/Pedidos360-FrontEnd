@@ -1,5 +1,5 @@
 <section class="panel">
-  <div class="section-title"><div><div class="eyebrow">GESTIÓN DE PEDIDOS</div><h2>Pedidos recientes</h2></div><button class="quiet" (click)="loadOrders()">Actualizar</button></div>
+  <div class="section-title"><div><div class="eyebrow">GESTIÓN DE PEDIDOS</div><h2>{{ isStaff ? 'Pedidos recientes' : 'Mis pedidos' }}</h2></div><button class="quiet" (click)="loadOrders()">Actualizar</button></div>
   <div class="order-create">
     <label>Producto
       <select [(ngModel)]="selectedProductId"><option value="">Selecciona</option><option *ngFor="let product of products" [value]="product.id">{{ product.name }} · {{ product.price | currency:'CLP':'symbol-narrow':'1.0-0' }}</option></select>

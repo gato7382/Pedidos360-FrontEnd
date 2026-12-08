@@ -1,6 +1,6 @@
 <section class="panel">
   <div class="section-title"><div><div class="eyebrow">PRODUCTOS</div><h2>Catálogo</h2></div></div>
-  <form class="product-form" (ngSubmit)="save()">
+  <form *ngIf="user.isStaff" class="product-form" (ngSubmit)="save()">
     <label>Nombre<input name="name" required [(ngModel)]="productForm.name"></label>
     <label>Categoría<input name="category" required [(ngModel)]="productForm.category"></label>
     <label>Precio CLP<input name="price" type="number" min="1" required [(ngModel)]="productForm.price"></label>
@@ -14,7 +14,7 @@
       <h3>{{ product.name }}</h3>
       <p>{{ product.description }}</p>
       <strong>{{ product.price | currency:'CLP':'symbol-narrow':'1.0-0' }}</strong>
-      <div class="product-actions">
+      <div *ngIf="user.isStaff" class="product-actions">
         <button type="button" class="link" [disabled]="busy" (click)="edit(product)">Editar</button>
         <button type="button" class="link danger" [disabled]="busy" (click)="remove(product)">Eliminar</button>
       </div>

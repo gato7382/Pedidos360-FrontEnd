@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ApiService, Product, ProductInput } from '../../api.service';
+import { CurrentUserService } from '../../shared/current-user.service';
 import { NotificationService } from '../../shared/notification.service';
 
 const EMPTY_FORM: ProductInput = { name: '', category: '', description: '', price: 0 };
@@ -7,6 +8,7 @@ const EMPTY_FORM: ProductInput = { name: '', category: '', description: '', pric
 /**
  * CRUD de productos contra catalog-service:
  * GET /api/products, POST (crear), PUT /{id} (editar) y DELETE /{id} (desactivar).
+ * Todos ven el catálogo; solo Trabajador y Admin ven el formulario y los botones de edición.
  */
 @Component({
   standalone: false,
@@ -23,7 +25,8 @@ export class CatalogTabComponent implements OnInit {
   constructor(
     private readonly api: ApiService,
     private readonly notifications: NotificationService,
-    private readonly changeDetector: ChangeDetectorRef
+    private readonly changeDetector: ChangeDetectorRef,
+    readonly user: CurrentUserService
   ) {}
 
   ngOnInit(): void {

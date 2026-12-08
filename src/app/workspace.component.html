@@ -1,22 +1,22 @@
 <main class="workspace">
   <section class="workspace-heading">
     <div><div class="eyebrow">PEDIDOS360 / OPERACIONES</div><h1>Centro de operaciones</h1></div>
-    <span class="live"><i></i> sesión iniciada</span>
+    <span class="live"><i></i> sesión iniciada · {{ user.roleLabel }}</span>
   </section>
 
   <nav class="tabs" aria-label="Secciones">
     <button [class.selected]="activeTab === 'pedidos'" (click)="setTab('pedidos')">Pedidos</button>
     <button [class.selected]="activeTab === 'catalogo'" (click)="setTab('catalogo')">Catálogo</button>
-    <button [class.selected]="activeTab === 'auditoria'" (click)="setTab('auditoria')">Auditoría</button>
-    <button [class.selected]="activeTab === 'reportes'" (click)="setTab('reportes')">Reportes</button>
-    <button [class.selected]="activeTab === 'administracion'" (click)="setTab('administracion')">Kafka</button>
+    <button *ngIf="user.isAdmin" [class.selected]="activeTab === 'auditoria'" (click)="setTab('auditoria')">Auditoría</button>
+    <button *ngIf="user.isAdmin" [class.selected]="activeTab === 'reportes'" (click)="setTab('reportes')">Reportes</button>
+    <button *ngIf="user.isAdmin" [class.selected]="activeTab === 'administracion'" (click)="setTab('administracion')">Kafka</button>
   </nav>
 
   <p class="notice" *ngIf="notifications.message()" role="status">{{ notifications.message() }}</p>
 
   <app-orders-tab *ngIf="activeTab === 'pedidos'"></app-orders-tab>
   <app-catalog-tab *ngIf="activeTab === 'catalogo'"></app-catalog-tab>
-  <app-audit-tab *ngIf="activeTab === 'auditoria'"></app-audit-tab>
-  <app-reports-tab *ngIf="activeTab === 'reportes'"></app-reports-tab>
-  <app-kafka-tab *ngIf="activeTab === 'administracion'"></app-kafka-tab>
+  <app-audit-tab *ngIf="activeTab === 'auditoria' && user.isAdmin"></app-audit-tab>
+  <app-reports-tab *ngIf="activeTab === 'reportes' && user.isAdmin"></app-reports-tab>
+  <app-kafka-tab *ngIf="activeTab === 'administracion' && user.isAdmin"></app-kafka-tab>
 </main>
